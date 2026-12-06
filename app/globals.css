@@ -9,6 +9,7 @@
   --ink: #0f1f17;      /* text, primary buttons */
   --muted: #0f1f17;    /* secondary text: same as ink, by request */
   --line: #c7cbb8;     /* borders */
+  --gold: #ead9a2;     /* faint yellow-gold edge on the app's cards and boxes */
   --accent: #0f1f17;   /* accent text, links, arrows: same as ink */
   --moss: #3e5a3f;
   --sage: #6b7f67;
@@ -31,6 +32,7 @@ html.black {
   --ink: #f4f6ef;
   --muted: #dfe3d8;
   --line: #2b342e;
+  --gold: #4d4426;
   --accent: #f4f6ef;
   --sage: #8c9b88;
   --leaf: #d6e36f;
@@ -73,6 +75,7 @@ html.black {
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-gold: var(--gold);
   --color-accent: var(--accent);
   --color-moss: var(--moss);
   --color-sage: var(--sage);

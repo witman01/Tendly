@@ -354,7 +354,7 @@ export default function AppPage() {
 
         {step === "fund" && address && (
           <Card title="Add money for the allowance" sub={`Send funds on ${CHAIN_NAME} to your new wallet.${IS_MAINNET ? "" : " Test money only."}`}>
-            <div className="flex items-center gap-3 rounded-2xl border border-line bg-bg p-4">
+            <div className="flex items-center gap-3 rounded-2xl border border-gold bg-bg p-4">
               <span className="min-w-0 flex-1 font-mono text-sm break-all">{address}</span>
               <button onClick={() => navigator.clipboard.writeText(address)} className="text-sm font-semibold text-accent hover:underline">Copy</button>
             </div>
@@ -376,7 +376,7 @@ export default function AppPage() {
                 <label htmlFor="age" className="sr-only">Your age</label>
                 <input id="age" inputMode="numeric" autoFocus value={age} placeholder="Your age"
                   onChange={(e) => setAge(e.target.value.replace(/\D/g, "").slice(0, 3))}
-                  className="w-full rounded-2xl border border-line bg-bg p-3 text-lg font-semibold text-ink outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
+                  className="w-full rounded-2xl border border-gold bg-bg p-3 text-lg font-semibold text-ink outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
               </div>
               <button disabled={!ageOk || !!busy} className="btn-primary">Continue</button>
             </form>
@@ -399,7 +399,7 @@ export default function AppPage() {
               {!verified && scan && (
                 <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={scan.scanUrl} alt="QR code to scan with the Self app" className="h-44 w-44 shrink-0 rounded-2xl border border-line bg-white p-2" />
+                  <img src={scan.scanUrl} alt="QR code to scan with the Self app" className="h-44 w-44 shrink-0 rounded-2xl border border-gold bg-white p-2" />
                   <div className="text-sm">
                     <p className="font-semibold">Scan with the Self app</p>
                     {!IS_MAINNET && <p className="mt-2 text-muted">Testnet needs a mock passport: Self app → Settings → Manage ID documents → Generate Mock Document.</p>}
@@ -419,7 +419,7 @@ export default function AppPage() {
           <Card title="Tell Tendly what to do" sub="One sentence: amount, currency and when.">
             <label htmlFor="rule" className="sr-only">Instruction</label>
             <textarea id="rule" value={text} onChange={(e) => setText(e.target.value)} rows={2} placeholder={EXAMPLES[0]}
-              className="w-full resize-none rounded-2xl border border-line bg-bg p-4 text-base text-ink outline-none placeholder:text-sage focus:border-accent sm:text-lg" />
+              className="w-full resize-none rounded-2xl border border-gold bg-bg p-4 text-base text-ink outline-none placeholder:text-sage focus:border-accent sm:text-lg" />
             <div className="mt-3 flex flex-wrap gap-2">
               {EXAMPLES.map((ex) => (
                 <button key={ex} onClick={() => setText(ex)} className="rounded-full border border-line px-3 py-1 text-xs text-muted hover:border-accent hover:text-accent">{ex}</button>
@@ -432,10 +432,10 @@ export default function AppPage() {
               cNGN is a digital naira, so it goes to a wallet, not a bank account. Free wallets like MiniPay or Valora work: copy the address from the app and paste it here.
             </p>
             <input id="child" value={child} onChange={(e) => setChild(e.target.value.trim())} placeholder="0x…"
-              className="mt-2 w-full rounded-2xl border border-line bg-bg p-3 font-mono text-sm text-ink outline-none placeholder:text-sage focus:border-accent" />
+              className="mt-2 w-full rounded-2xl border border-gold bg-bg p-3 font-mono text-sm text-ink outline-none placeholder:text-sage focus:border-accent" />
             {child && !childOk && <p className="mt-2 text-sm text-rose">Enter a valid address that isn&apos;t your own wallet.</p>}
             {text.trim() && (
-              <div className="mt-6 rounded-2xl border border-line bg-bg p-4 text-sm">
+              <div className="mt-6 rounded-2xl border border-gold bg-bg p-4 text-sm">
                 {parsed.ok ? (
                   <>
                     <p>
@@ -456,7 +456,7 @@ export default function AppPage() {
             <div className="grid gap-3 sm:grid-cols-3">
               <Guard k="Amount" v={formatAmount(parsed.rule.amount, parsed.rule.token.symbol)} d={`once per ${PERIOD[parsed.rule.frequency]}`} />
               <Guard k="Can pay" v={short(child)} d={`${parsed.rule.recipientLabel} only`} />
-              <div className="rounded-2xl border border-line bg-bg p-4">
+              <div className="rounded-2xl border border-gold bg-bg p-4">
                 <label htmlFor="exp" className="text-xs font-semibold text-muted">Ends after</label>
                 <select id="exp" value={days} onChange={(e) => setDays(+e.target.value)} className="mt-1 w-full bg-transparent text-lg font-extrabold text-accent outline-none">
                   {[90, 180, 365].map((d) => <option key={d} value={d}>{d} days</option>)}
@@ -630,7 +630,7 @@ function ruleAmount(r: OnchainRule) {
 
 function Card({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
-    <section className="card pop-in mx-auto max-w-2xl p-5 sm:p-10">
+    <section className="card border-gold pop-in mx-auto max-w-2xl p-5 sm:p-10">
       <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{title}</h1>
       <p className="mt-2 text-muted">{sub}</p>
       <div className="mt-8">{children}</div>
@@ -640,7 +640,7 @@ function Card({ title, sub, children }: { title: string; sub: string; children: 
 
 function Guard({ k, v, d }: { k: string; v: string; d?: string }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-line bg-bg p-4">
+    <div className="min-w-0 rounded-2xl border border-gold bg-bg p-4">
       <div className="text-xs font-semibold text-muted">{k}</div>
       <div className="mt-1 font-extrabold break-words text-accent">{v}</div>
       {d && <div className="truncate text-xs text-muted">{d}</div>}
@@ -666,7 +666,7 @@ function TopUp({ address, tokens, suggest, note, feesLow, fx, onClose, onDone }:
   };
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-4 sm:items-center" onClick={onClose}>
-      <div className="card pop-in w-full max-w-md p-6 sm:p-8" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Top up your wallet">
+      <div className="card border-gold pop-in w-full max-w-md p-6 sm:p-8" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Top up your wallet">
         <div className="flex items-start justify-between gap-4">
           <h2 className="text-xl font-extrabold">Top up your wallet</h2>
           <button onClick={onClose} className="text-xl leading-none text-muted hover:text-ink" aria-label="Close">×</button>
@@ -676,7 +676,7 @@ function TopUp({ address, tokens, suggest, note, feesLow, fx, onClose, onDone }:
         {feesLow && <p className="mt-3 rounded-2xl bg-raised p-3 text-sm">Add a little USDC or CELO too, for network fees.</p>}
 
         <p className="mt-5 text-sm font-semibold">Send to this address on {CHAIN_NAME}</p>
-        <div className="mt-2 flex items-center gap-3 rounded-2xl border border-line bg-bg p-3">
+        <div className="mt-2 flex items-center gap-3 rounded-2xl border border-gold bg-bg p-3">
           <span className="min-w-0 flex-1 font-mono text-xs break-all">{address}</span>
           <button onClick={() => { navigator.clipboard.writeText(address); setState({ copied: true }); }} className="text-sm font-semibold text-accent hover:underline">
             {state.copied ? "Copied" : "Copy"}
@@ -687,9 +687,9 @@ function TopUp({ address, tokens, suggest, note, feesLow, fx, onClose, onDone }:
 
         <div className="flex gap-2">
           <input value={amount} inputMode="decimal" placeholder="Amount" onChange={(e) => setAmount(e.target.value.replace(/[^\d.]/g, ""))}
-            className="min-w-0 flex-1 rounded-2xl border border-line bg-bg p-3 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
+            className="min-w-0 flex-1 rounded-2xl border border-gold bg-bg p-3 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
           <select value={token.symbol} onChange={(e) => setToken(tokens.find((t) => t.symbol === e.target.value)!)}
-            className="rounded-2xl border border-line bg-bg px-3 font-semibold outline-none">
+            className="rounded-2xl border border-gold bg-bg px-3 font-semibold outline-none">
             {tokens.map((t) => <option key={t.symbol}>{t.symbol}</option>)}
           </select>
         </div>
@@ -724,7 +724,7 @@ function Convert({ parent, agentId, suggest, onDone }: { parent: Parent; agentId
       <p className="mt-1 text-xs text-muted">Priced by Textile FX market makers and settled onchain in one transaction. Your child still receives naira.</p>
       <div className="mt-3 flex gap-2">
         <input value={cngn} inputMode="decimal" placeholder="cNGN to receive" onChange={(e) => setCngn(e.target.value.replace(/[^\d.]/g, ""))}
-          className="min-w-0 flex-1 rounded-2xl border border-line bg-bg p-3 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
+          className="min-w-0 flex-1 rounded-2xl border border-gold bg-bg p-3 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
         <button disabled={state.busy || !(+cngn > 0)} onClick={go} className="btn-ghost shrink-0">{state.busy ? "Converting…" : "Convert"}</button>
       </div>
       {state.error && <p className="mt-3 text-sm break-words text-rose">{state.error}</p>}
