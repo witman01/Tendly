@@ -482,29 +482,56 @@ export default function AppPage() {
         {step === "live" && live && (
           <div className="space-y-6">
             {/* WALLET: is there enough for the coming paydays? */}
-            <div className="card p-5 sm:p-8">
+            <div className="card wallet-glow relative overflow-hidden p-5 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <div className="text-sm font-semibold text-muted">Your wallet</div>
-                  <div className="mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-                    {(plan.length ? plan.map((p) => p.token) : TOKENS.slice(0, 1)).map((t) => (
-                      <span key={t.symbol} className="text-2xl font-extrabold sm:text-3xl">{fmtToken(funds, t)}</span>
-                    ))}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-semibold text-muted">Your wallet</span>
+                    {address && <CopyAddress address={address} />}
                   </div>
-                  <div className="mt-1 text-sm text-muted">
-                    Fees: {has("USDC").toLocaleString("en-US", { maximumFractionDigits: 2 })} USDC · {has("CELO").toLocaleString("en-US", { maximumFractionDigits: 3 })} CELO
+                  <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+                    {(plan.length ? plan.map((p) => p.token) : TOKENS.slice(0, 1)).map((t) => (
+                      <span key={t.symbol} className="flex items-center gap-3">
+                        <TokenMark symbol={t.symbol} big />
+                        <span className="text-3xl font-extrabold tracking-tight sm:text-4xl">{fmtToken(funds, t)}</span>
+                      </span>
+                    ))}
                   </div>
                 </div>
                 <button onClick={() => setTopUp(true)} className="btn-primary btn-alive">Top up</button>
               </div>
-              <div className="mt-5 space-y-2 text-sm">
-                {!funds && <p className="text-muted">Checking your balance</p>}
+
+              {/* Everything else the wallet holds; fees are paid from USDC or CELO. */}
+              <div className="mt-5 flex flex-wrap gap-2">
+                {funds
+                  ? funds.filter((f) => f.amount > 0n && !plan.some((p) => p.token.symbol === f.symbol)).map((f) => (
+                      <span key={f.symbol} className="flex items-center gap-2 rounded-full border border-gold bg-surface py-1 pr-3 pl-1 text-sm">
+                        <TokenMark symbol={f.symbol} />
+                        <span className="font-semibold">{(+formatUnits(f.amount, f.decimals)).toLocaleString("en-US", { maximumFractionDigits: f.symbol === "CELO" ? 3 : 2 })}</span>
+                        <span className="text-muted">{f.symbol}</span>
+                        {(f.symbol === "CELO" || f.symbol === "USDC") && <span className="rounded-full bg-raised px-2 py-0.5 text-[11px] font-bold">fees</span>}
+                      </span>
+                    ))
+                  : <span className="inline-block h-8 w-40 animate-pulse rounded-full bg-raised" />}
+              </div>
+
+              <div className="mt-5 space-y-3 text-sm">
                 {/* A shortfall is explained inside Top up, not on the dashboard. */}
-                {funds && plan.filter((p) => !p.short).map((p) => (
-                  <p key={p.token.symbol} className="rounded-2xl bg-lime/25 p-3">
-                    ✓ Enough for {p.rounds} more {p.rounds === 1 ? "payment" : "payments"}{p.kids > 1 ? " to each child" : ` to ${nameOf(running4.find((r) => r.rule.token === p.token.address)?.id ?? 0)}`}.
-                  </p>
-                ))}
+                {funds && plan.filter((p) => !p.short).map((p) => {
+                  const shown = Math.min(Math.max(p.rounds, 1), 10);
+                  return (
+                    <div key={p.token.symbol} className="rounded-2xl bg-lime/25 p-4">
+                      <p className="font-semibold">
+                        Enough for {p.rounds} more {p.rounds === 1 ? "payment" : "payments"}{p.kids > 1 ? " to each child" : ` to ${nameOf(running4.find((r) => r.rule.token === p.token.address)?.id ?? 0)}`}
+                      </p>
+                      <div className="mt-3 flex gap-1.5" aria-hidden>
+                        {Array.from({ length: Math.max(shown, 4) }, (_, i) => (
+                          <span key={i} className={`h-2 flex-1 rounded-full ${i < p.rounds ? "meter-fill bg-ink" : "bg-ink/10"}`} style={{ animationDelay: `${i * 70}ms` }} />
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
                 {funds && !plan.length && <p className="text-muted">No allowance is running, so nothing will be taken from this wallet.</p>}
               </div>
             </div>
@@ -656,6 +683,22 @@ function Guard({ k, v, d }: { k: string; v: string; d?: string }) {
 }
 
 const fmtAmount = (v: bigint, t: Token) => `${(+formatUnits(v, t.decimals)).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${t.symbol}`;
+const MARKS: Record<string, string> = { USDT: "₮", USDC: "$", cNGN: "₦", NGNm: "₦", CELO: "C", KESm: "K", USDm: "$" };
+function TokenMark({ symbol, big }: { symbol: string; big?: boolean }) {
+  return (
+    <span aria-hidden className={`flex shrink-0 items-center justify-center rounded-full font-extrabold text-ink ${big ? "h-10 w-10 text-lg" : "h-6 w-6 text-xs"} ${
+      symbol === "CELO" ? "bg-yellow" : symbol.includes("NGN") ? "bg-mint" : "bg-lime"}`}>{MARKS[symbol] ?? symbol[0]}</span>
+  );
+}
+function CopyAddress({ address }: { address: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <button onClick={() => navigator.clipboard?.writeText(address).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })}
+      className="rounded-full border border-gold px-2.5 py-0.5 font-mono text-xs hover:border-ink" title="Copy address">
+      {copied ? "Copied" : short(address)}
+    </button>
+  );
+}
 const fmtToken = (funds: Balance[] | null, t: Token) => (funds ? fmtAmount(funds.find((f) => f.symbol === t.symbol)?.amount ?? 0n, t) : `– ${t.symbol}`);
 
 /** Add money: copy the address, or send straight from a wallet the parent already has. */

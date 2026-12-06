@@ -309,3 +309,19 @@ a:hover .leaf { animation: leaf-sway 0.5s ease-in-out 2; }
 .btn-alive:disabled { filter: grayscale(0.6); box-shadow: none; }
 .btn-alive:disabled::after { animation: none; }
 @media (prefers-reduced-motion: reduce) { .btn-alive::after { animation: none; } }
+
+/* Wallet card: a faint gold light in the corner, and the payment meter filling in. */
+.wallet-glow::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 55%;
+  height: 120%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 55%, transparent), transparent);
+  pointer-events: none;
+}
+.wallet-glow > * { position: relative; }
+@keyframes meter-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.meter-fill { transform-origin: left; animation: meter-fill 0.5s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .meter-fill { animation: none; } }
