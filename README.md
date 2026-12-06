@@ -188,6 +188,7 @@ The dashboard has a **"Try to break the rules"** panel: it uses the real session
 | What | Proof |
 |---|---|
 | Acom Matthew, a friend in Canada, receives 0.5 USD₮ a day from a Tendly parent wallet | [Rule created](https://celoscan.io/tx/0x26af3744c8be7c4d1b6f42de1a9bf96755305d26c4e66884d4266153576b26e6) |
+| First automatic payment to Acom: 0.5 USD₮, signed by the agent's session key, nobody pressed send | [Payment](https://celoscan.io/tx/0x3e622477f3b8ccf478f5f990fec0a2572f95bb11a29e48ff52372cffe0644e01) |
 | The first test rule, which paid our own wallet, was stopped so only real recipients are paid | [Rule cancelled](https://celoscan.io/tx/0xe91b8307e0df6db421e7602d4342b65fe4fb21e6432709453c88bbf4ba6050f3) |
 | The agent registered its identity from its own wallet, tagged | [Registration](https://celoscan.io/tx/0xe8637b1e3f0d1517a0d195fa6059a7db146d0881778e51766f7a8957201f2e01) |
 

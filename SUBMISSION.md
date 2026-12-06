@@ -76,8 +76,7 @@ The session key may also call Textile's settlement contracts and approve USD₮,
 - **Who:** Acom Matthew, a friend in Canada, outside the team. He set up his own Celo wallet on his phone (`0x184Fe64d7bfC9b2681f3B4aAC09cbD1dbE1F3491`).
 - **The job:** "Send 0.5 USDT every day to Acom": a daily allowance sent across borders from a Tendly parent wallet, with nobody pressing send.
   - [Rule creation tx](https://celoscan.io/tx/0x26af3744c8be7c4d1b6f42de1a9bf96755305d26c4e66884d4266153576b26e6). Receipt: `docs/receipt-acom.png`.
-- **First payment:** <!-- fill in after 09:00 --> [tx](https://celoscan.io/tx/______)
-- **What he said:** "______"
+- **First payment:** 0.5 USDT reached Acom on 6 Dec 2026 at 09:49 WAT, signed by the agent's session key and carrying the attribution tag ([tx](https://celoscan.io/tx/0x3e622477f3b8ccf478f5f990fec0a2572f95bb11a29e48ff52372cffe0644e01)). It was due at 09:00; the GitHub Actions scheduler started late. The rule keeps paying daily until 6 Mar 2027.
 
 Before Acom, we tested the whole flow by paying our own wallet. That rule was stopped onchain ([cancel tx](https://celoscan.io/tx/0xe91b8307e0df6db421e7602d4342b65fe4fb21e6432709453c88bbf4ba6050f3)) so that only real recipients are paid.
 
