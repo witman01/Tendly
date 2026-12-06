@@ -61,7 +61,8 @@ A parent who holds dollars still pays their child in naira:
 
 ## Agent identity and attribution
 
-- **ERC-8004.** Tendly's agent is registered in the Celo Identity Registry from its own wallet: `npm run register:agent`. Its registration file is served at `/agent.json`. On testnet it is agent #1229 (https://8004scan.io/agents/celo-sepolia/1229).
+- **ERC-8004.** Tendly's agent is registered in the Celo Identity Registry from its own wallet: `npm run register:agent`. Its registration file is served at `/agent.json`. On Celo mainnet it is agent #10276 (https://8004scan.io/agents/celo/10276), from wallet `0x63030539db44D5A057899ce17bC5350dC0Ce1Ecb`; on testnet, #1229.
+- **Mainnet contract.** `TendlyAllowance` at `0x1195550a6729d4b769c2a932e29af3ad9f6f0640` (verified on Celoscan). The live site runs on mainnet.
 - **Attribution tags (ERC-8021).** Every transaction Tendly sends through Altana carries `altana,tendly`, plus the hackathon code from `NEXT_PUBLIC_CELO_CODE`. The ERC-8004 registration is tagged the same way.
 
 ## Hosting
