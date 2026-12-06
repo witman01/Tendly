@@ -315,13 +315,19 @@ export default function AppPage() {
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
         {step !== "live" && !adding && <ol className="mb-8 flex items-center justify-between gap-1 sm:mb-10 sm:justify-start sm:gap-2">
           {labels.map((l, i) => (
-            <li key={l} className="flex items-center gap-2">
-              <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                i < cur ? "bg-raised text-ink" : i === cur ? "bg-lime text-ink" : "border border-line text-sage"}`}>
-                {i < cur ? "✓" : i + 1}
+            <li key={l} className="step-in flex items-center gap-2" style={{ animationDelay: `${i * 60}ms` }}>
+              <span className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors duration-500 ${
+                i < cur ? "bg-raised text-ink" : i === cur ? "step-now bg-lime text-ink" : "border border-line text-sage"}`}>
+                {i < cur
+                  ? <svg key="done" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path className="step-tick" d="M3.5 8.5l3 3 6-7" /></svg>
+                  : <span key={i === cur ? "now" : "next"} className={i === cur ? "pop-in" : ""}>{i + 1}</span>}
               </span>
-              <span className={`text-sm ${i === cur ? "font-semibold" : "hidden text-muted md:inline"}`}>{l}</span>
-              {i < labels.length - 1 && <span className="hidden h-px w-6 bg-line md:block" />}
+              <span className={`text-sm transition-all duration-500 ${i === cur ? "font-semibold" : "hidden text-muted md:inline"}`}>{l}</span>
+              {i < labels.length - 1 && (
+                <span className="relative hidden h-0.5 w-6 overflow-hidden rounded-full bg-line md:block">
+                  <span className={`step-fill absolute inset-0 origin-left rounded-full bg-yellow ${i < cur ? "scale-x-100" : "scale-x-0"}`} />
+                </span>
+              )}
             </li>
           ))}
         </ol>}
@@ -338,8 +344,9 @@ export default function AppPage() {
           </p>
         )}
         {(busy || error) && (
-          <p role="status" className={`mx-auto mb-6 max-w-2xl rounded-2xl border p-4 text-sm break-words ${error ? "border-rose/50 text-rose" : "border-line bg-raised"}`}>
-            {error || busy}
+          <p role="status" className={`pop-in mx-auto mb-6 flex max-w-2xl items-center gap-3 rounded-2xl border p-4 text-sm break-words ${error ? "border-rose/50 text-rose" : "busy-shimmer border-gold bg-raised"}`}>
+            {!error && <span aria-hidden className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-ink/20 border-t-ink" />}
+            <span className="min-w-0">{error || busy}</span>
           </p>
         )}
 

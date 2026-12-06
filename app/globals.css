@@ -254,3 +254,28 @@ a:hover .leaf { animation: leaf-sway 0.5s ease-in-out 2; }
 @media (prefers-reduced-motion: reduce) {
   .squiggle { animation: none; stroke-dashoffset: 0; }
 }
+
+/* App stepper: steps rise in, the connector fills as each step completes,
+   the tick draws itself, and the current step breathes. */
+@keyframes step-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.step-in { animation: step-in 0.45s cubic-bezier(.2,.8,.2,1) both; }
+.step-fill { transition: transform 0.6s cubic-bezier(.65,0,.35,1); }
+@keyframes step-tick { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+.step-tick { stroke-dasharray: 16; animation: step-tick 0.45s 0.15s ease-out both; }
+@keyframes step-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--lime) 70%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--lime) 0%, transparent); }
+}
+.step-now { animation: step-ring 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .step-in, .step-tick, .step-now { animation: none; }
+  .step-fill { transition: none; }
+}
+/* A light sweep across the "working on it" bar. */
+@keyframes busy-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.busy-shimmer {
+  background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--gold) 45%, transparent) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: busy-sweep 2.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .busy-shimmer { animation: none; } }
