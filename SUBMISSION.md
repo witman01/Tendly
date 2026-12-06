@@ -56,6 +56,9 @@ The session key may also call Textile's settlement contracts and approve USD₮,
   - Every transaction Tendly sends through Altana carries `altana,tendly,celo_ecae7e7d6d24`: allowance setup, payments, conversions and stop.
   - Registration tx: [0xe8637b1e…2f01](https://celoscan.io/tx/0xe8637b1e3f0d1517a0d195fa6059a7db146d0881778e51766f7a8957201f2e01)
 
+- **First mainnet allowance:** 0.5 USD₮ a day, set up from a new passkey wallet. [Rule creation tx](https://celoscan.io/tx/0x5609c6371dd0140d1e062a76a673b68b5c9b70a0808447204213a4135079dbdc). Receipt: `docs/receipt-mainnet.png`.
+- **Setup cost on mainnet:** Altana charges a one-time $0.50 key registration fee, in CELO, on a wallet's first transaction. Granting the agent's key skips the registry entry (`register: false`), so it costs gas only.
+
 ## Architecture
 
 - **Website:** Next.js 15 on Vercel. Wallets, passkeys and session keys come from the `@altananetwork/sdk`. Fees are paid from the parent's wallet through Altana's relayer.

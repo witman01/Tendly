@@ -3,6 +3,12 @@
 An always-on agent that pays a child's allowance from one plain sentence: "Send 15,000 cNGN every Friday to Ada."
 The parent keeps the wallet. The limits live onchain, so the agent can't change them.
 
+Live on Celo mainnet: https://tendly-nine.vercel.app
+
+<img src="docs/receipt-mainnet.png" alt="Tendly receipt: 0.5 USDT every day to Tolu, set up on Celo mainnet" width="300" />
+
+*The first allowance set up on Celo mainnet ([rule creation tx](https://celoscan.io/tx/0x5609c6371dd0140d1e062a76a673b68b5c9b70a0808447204213a4135079dbdc)).*
+
 ## How it works
 
 1. **Wallet.** The parent creates an Altana passkey wallet. No seed phrase, and Tendly never holds its key.

@@ -152,14 +152,14 @@ export default function AppPage() {
   const parsed = useMemo(() => parseInstruction(text), [text]);
   const childOk = isAddress(child) && child.toLowerCase() !== address?.toLowerCase();
 
-  const openWallet = (fn: () => Promise<Parent>) => run("Waiting for your passkey…", async () => {
+  const openWallet = (fn: () => Promise<Parent>) => run("Waiting for your passkey", async () => {
     const p = await fn();
     const found = (await listRules(p.address).catch(() => [])).find((r) => isRunning(r.rule));
     save({ parent: p, live: found ? { ruleId: found.id, label: "your child", keyReady: true } : undefined, agent: undefined, adult: false, verified: false });
     setStep(found ? "live" : "fund");
   });
 
-  const startVerify = () => run("Getting your code…", async () => {
+  const startVerify = () => run("Getting your code", async () => {
     const a = await api<Agent & { verified: boolean } & Scan>("/api/agent", undefined, { parent: address });
     save({ agent: { id: a.id, address: a.address }, verified: a.verified, ...(a.verified ? { adult: true } : {}) });
     if (a.verified) setStep("instruct");
@@ -168,7 +168,7 @@ export default function AppPage() {
 
   const ageNum = Number(age);
   const ageOk = /^\d{1,3}$/.test(age) && ageNum >= 18 && ageNum <= 120;
-  const confirmAge = () => run("One moment…", async () => {
+  const confirmAge = () => run("One moment", async () => {
     if (!ageOk) return;
     // Without Self the agent still needs an identity for the API; it carries no proof.
     if (!agent) {
@@ -194,7 +194,7 @@ export default function AppPage() {
     }
     if (Number(onchain.expiry) <= Date.now() / 1000) throw new Error("This rule has already ended.");
     const key = await api<{ address: Address; publicKey: Hex }>("/api/allowance", agent.id, { action: "key" });
-    setBusy("2 of 2: approve the agent's key…");
+    setBusy("2 of 2: approve the agent's key");
     const { session, tx } = await grantKey(parent, p.rule, Number(onchain.expiry), key);
     save({ live: { ...l, publicKey: key.publicKey } }); // kept even if the next call fails, so the key can be revoked
     await api("/api/allowance", agent.id, { action: "save", rule: l.ruleId, label: l.label, session, tx });
@@ -216,7 +216,7 @@ export default function AppPage() {
     await refresh().catch(() => {});
   }
 
-  const approve = () => run("1 of 2: approve the rule…", async () => {
+  const approve = () => run("1 of 2: approve the rule", async () => {
     if (!parsed.ok || !parent || !agent) return;
     const { id } = await createRule(parent, parsed.rule, child as Address, days, verified ? agent.address : zeroAddress);
     const l: Live = { ruleId: id, label: parsed.rule.recipientLabel, keyReady: false, text };
@@ -226,21 +226,21 @@ export default function AppPage() {
     await grant(l, text);
   });
 
-  const stop = () => run("Stopping…", async () => {
+  const stop = () => run("Stopping", async () => {
     if (!parent || !live || !rule) return;
     if (rule.active) {
       const tx = await stopRule(parent, live.ruleId, rule.token);
       if (agent) await api("/api/allowance", agent.id, { action: "stopped", rule: live.ruleId, tx }).catch(() => {});
     }
     if (live.publicKey) {
-      setBusy("Payments stopped. Removing the agent's key…");
+      setBusy("Payments stopped. Removing the agent's key");
       await revokeKey(parent, live.publicKey);
       save({ live: { ...live, publicKey: undefined } });
     }
     await refresh();
   });
 
-  const attempt = (kind: "stranger" | "early") => run("The agent is trying…", async () => {
+  const attempt = (kind: "stranger" | "early") => run("The agent is trying", async () => {
     await api("/api/allowance", agent?.id, { action: "try", rule: live?.ruleId, kind });
     await refresh();
   });
@@ -498,7 +498,7 @@ export default function AppPage() {
                 <button onClick={() => setTopUp(true)} className="btn-primary btn-alive">Top up</button>
               </div>
               <div className="mt-5 space-y-2 text-sm">
-                {!funds && <p className="text-muted">Checking your balance…</p>}
+                {!funds && <p className="text-muted">Checking your balance</p>}
                 {/* A shortfall is explained inside Top up, not on the dashboard. */}
                 {funds && plan.filter((p) => !p.short).map((p) => (
                   <p key={p.token.symbol} className="rounded-2xl bg-lime/25 p-3">
@@ -532,7 +532,7 @@ export default function AppPage() {
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="text-sm font-semibold text-muted">Allowance for {nameOf(live.ruleId)}</div>
-                      <div className="mt-1 text-2xl font-extrabold sm:text-3xl">{rule ? ruleAmount(rule) : "…"}</div>
+                      <div className="mt-1 text-2xl font-extrabold sm:text-3xl">{rule ? ruleAmount(rule) : <span className="inline-block h-7 w-24 animate-pulse rounded-lg bg-raised align-middle" />}</div>
                       <div className="mt-1 text-muted">
                         {rule && FREQ_NAMES[rule.frequency]}
                         {rule && rule.agent !== zeroAddress && <span className="ml-2 rounded-full bg-lime px-2 py-0.5 text-xs font-bold text-ink">Self ✓</span>}
@@ -550,7 +550,7 @@ export default function AppPage() {
                   {running && !live.keyReady && !busy && <p className="mt-5 text-sm text-rose">Your rule is onchain, but the agent has no key yet, so nothing will be paid.</p>}
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     {running && !live.keyReady && live.text && (
-                      <button disabled={!!busy} onClick={() => run("Preparing the key…", () => grant(live, live.text!))} className="btn-primary btn-alive">Finish setup</button>
+                      <button disabled={!!busy} onClick={() => run("Preparing the key", () => grant(live, live.text!))} className="btn-primary btn-alive">Finish setup</button>
                     )}
                     {rule && (running || live.publicKey) && (
                       <button disabled={!!busy} onClick={stop} className="btn-danger">{running ? "Stop allowance" : "Remove agent's key"}</button>
@@ -596,7 +596,7 @@ export default function AppPage() {
                     <li key={e.id} className="flex gap-3 rounded-2xl bg-bg p-3">
                       <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                         e.kind === "paid" ? "bg-lime text-ink" : e.kind === "failed" ? "bg-rose text-white" : e.kind === "waiting" ? "bg-rose/15 text-rose" : "bg-raised text-ink"}`}>
-                        {{ paid: "✓", blocked: "✕", failed: "!", revoked: "■", created: "★", waiting: "…", converted: "⇄" }[e.kind]}
+                        {{ paid: "✓", blocked: "✕", failed: "!", revoked: "■", created: "★", waiting: "○", converted: "⇄" }[e.kind]}
                       </span>
                       <div className="min-w-0 text-sm">
                         <div className="font-medium break-words">{e.text}</div>
@@ -656,7 +656,7 @@ function Guard({ k, v, d }: { k: string; v: string; d?: string }) {
 }
 
 const fmtAmount = (v: bigint, t: Token) => `${(+formatUnits(v, t.decimals)).toLocaleString("en-US", { maximumFractionDigits: 2 })} ${t.symbol}`;
-const fmtToken = (funds: Balance[] | null, t: Token) => (funds ? fmtAmount(funds.find((f) => f.symbol === t.symbol)?.amount ?? 0n, t) : `… ${t.symbol}`);
+const fmtToken = (funds: Balance[] | null, t: Token) => (funds ? fmtAmount(funds.find((f) => f.symbol === t.symbol)?.amount ?? 0n, t) : `– ${t.symbol}`);
 
 /** Add money: copy the address, or send straight from a wallet the parent already has. */
 function TopUp({ address, tokens, suggest, note, feesLow, fx, onClose, onDone }: {
@@ -701,7 +701,7 @@ function TopUp({ address, tokens, suggest, note, feesLow, fx, onClose, onDone }:
           </select>
         </div>
         <button disabled={state.busy || !(+amount > 0)} onClick={send} className="btn-primary btn-alive mt-3 w-full">
-          {state.busy ? "Confirm in your wallet…" : "Connect wallet & send"}
+          {state.busy ? "Confirm in your wallet" : "Connect wallet & send"}
         </button>
         {state.error && <p className="mt-3 text-sm break-words text-rose">{state.error}</p>}
         {state.tx && (
@@ -732,7 +732,7 @@ function Convert({ parent, agentId, suggest, onDone }: { parent: Parent; agentId
       <div className="mt-3 flex gap-2">
         <input value={cngn} inputMode="decimal" placeholder="cNGN to receive" onChange={(e) => setCngn(e.target.value.replace(/[^\d.]/g, ""))}
           className="min-w-0 flex-1 rounded-2xl border border-gold bg-bg p-3 text-lg font-semibold outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
-        <button disabled={state.busy || !(+cngn > 0)} onClick={go} className="btn-ghost shrink-0">{state.busy ? "Converting…" : "Convert"}</button>
+        <button disabled={state.busy || !(+cngn > 0)} onClick={go} className="btn-ghost shrink-0">{state.busy ? "Converting" : "Convert"}</button>
       </div>
       {state.error && <p className="mt-3 text-sm break-words text-rose">{state.error}</p>}
       {state.done && (

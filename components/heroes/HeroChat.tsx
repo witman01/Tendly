@@ -9,7 +9,6 @@ const SENTENCE = "Send 15,000 cNGN every Friday to Ada";
 const LOOP = 125;
 const T = {
   type: 3, // parent starts typing
-  dots: 42, // agent is typing
   reply: 54, // agent's summary
   approve: 64, // approve button appears
   approved: 74, // passkey done
@@ -94,12 +93,6 @@ export function HeroChat() {
               {typed || " "}
               {typing && <span className="caret-blink ml-0.5 inline-block h-[1em] w-[2px] translate-y-[2px] bg-bg" />}
             </div>
-            {/* agent typing */}
-            {t >= T.dots && t < T.reply && (
-              <div className="flex w-16 items-center justify-center gap-1 rounded-2xl rounded-bl-md bg-raised px-3 py-3">
-                {[0, 1, 2].map((i) => <span key={i} className="typing-dot h-1.5 w-1.5 rounded-full bg-ink" style={{ animationDelay: `${i * 0.15}s` }} />)}
-              </div>
-            )}
             {/* agent reply */}
             <div className={`max-w-[90%] rounded-2xl rounded-bl-md bg-raised px-4 py-3 text-sm ${show(T.reply)}`}>
               <p className="font-semibold">Got it. Here&apos;s the rule I&apos;ll follow:</p>
