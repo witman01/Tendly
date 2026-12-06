@@ -353,7 +353,7 @@ export default function AppPage() {
         {step === "wallet" && (
           <Card title="Open your family wallet" sub="A wallet secured by your fingerprint, face or PIN. No seed phrase, and Tendly can't access it.">
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button disabled={!!busy} onClick={() => openWallet(createParent)} className="btn-primary">Create wallet</button>
+              <button disabled={!!busy} onClick={() => openWallet(createParent)} className="btn-primary btn-alive">Create wallet</button>
               <button disabled={!!busy} onClick={() => openWallet(recoverParent)} className="btn-ghost">I already have one</button>
             </div>
           </Card>
@@ -371,7 +371,7 @@ export default function AppPage() {
             <p className="mt-4 text-sm text-muted">You need at least 1 USDC or 0.5 CELO for network fees, plus the allowance money.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               {!IS_MAINNET && <a href={FAUCET} target="_blank" rel="noreferrer" className="btn-ghost">Get test money</a>}
-              <button disabled={!canPayFees} onClick={() => setStep("verify")} className="btn-primary">Continue</button>
+              <button disabled={!canPayFees} onClick={() => setStep("verify")} className="btn-primary btn-alive">Continue</button>
             </div>
           </Card>
         )}
@@ -385,7 +385,7 @@ export default function AppPage() {
                   onChange={(e) => setAge(e.target.value.replace(/\D/g, "").slice(0, 3))}
                   className="w-full rounded-2xl border border-gold bg-bg p-3 text-lg font-semibold text-ink outline-none placeholder:font-normal placeholder:text-sage focus:border-accent" />
               </div>
-              <button disabled={!ageOk || !!busy} className="btn-primary">Continue</button>
+              <button disabled={!ageOk || !!busy} className="btn-primary btn-alive">Continue</button>
             </form>
             {age && ageNum < 18 && age.length >= 2 && <p className="mt-3 text-sm text-rose">Sorry, you need to be 18 or older to set up an allowance.</p>}
             {age && ageNum > 120 && <p className="mt-3 text-sm text-rose">Please check your age.</p>}
@@ -454,7 +454,7 @@ export default function AppPage() {
                 ) : <p><span className="font-semibold text-rose">Tell me:</span> {parsed.missing.join("; ")}</p>}
               </div>
             )}
-            <button onClick={() => setStep("confirm")} disabled={!parsed.ok || !childOk} className="btn-primary mt-6 w-full sm:w-auto">Continue</button>
+            <button onClick={() => setStep("confirm")} disabled={!parsed.ok || !childOk} className="btn-primary btn-alive mt-6 w-full sm:w-auto">Continue</button>
           </Card>
         )}
 
@@ -474,7 +474,7 @@ export default function AppPage() {
             {short4Rule && <p className="mt-3 text-sm text-rose">Your wallet holds less {parsed.rule.token.symbol} than one payment. Top it up before the first one is due.</p>}
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
               <button disabled={!!busy} onClick={() => setStep("instruct")} className="btn-ghost">Back</button>
-              <button disabled={!!busy || !TENDLY} onClick={approve} className="btn-primary">Approve & start</button>
+              <button disabled={!!busy || !TENDLY} onClick={approve} className="btn-primary btn-alive">Approve & start</button>
             </div>
           </Card>
         )}
@@ -495,7 +495,7 @@ export default function AppPage() {
                     Fees: {has("USDC").toLocaleString("en-US", { maximumFractionDigits: 2 })} USDC · {has("CELO").toLocaleString("en-US", { maximumFractionDigits: 3 })} CELO
                   </div>
                 </div>
-                <button onClick={() => setTopUp(true)} className="btn-primary">Top up</button>
+                <button onClick={() => setTopUp(true)} className="btn-primary btn-alive">Top up</button>
               </div>
               <div className="mt-5 space-y-2 text-sm">
                 {!funds && <p className="text-muted">Checking your balance…</p>}
@@ -550,7 +550,7 @@ export default function AppPage() {
                   {running && !live.keyReady && !busy && <p className="mt-5 text-sm text-rose">Your rule is onchain, but the agent has no key yet, so nothing will be paid.</p>}
                   <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     {running && !live.keyReady && live.text && (
-                      <button disabled={!!busy} onClick={() => run("Preparing the key…", () => grant(live, live.text!))} className="btn-primary">Finish setup</button>
+                      <button disabled={!!busy} onClick={() => run("Preparing the key…", () => grant(live, live.text!))} className="btn-primary btn-alive">Finish setup</button>
                     )}
                     {rule && (running || live.publicKey) && (
                       <button disabled={!!busy} onClick={stop} className="btn-danger">{running ? "Stop allowance" : "Remove agent's key"}</button>
@@ -700,7 +700,7 @@ function TopUp({ address, tokens, suggest, note, feesLow, fx, onClose, onDone }:
             {tokens.map((t) => <option key={t.symbol}>{t.symbol}</option>)}
           </select>
         </div>
-        <button disabled={state.busy || !(+amount > 0)} onClick={send} className="btn-primary mt-3 w-full">
+        <button disabled={state.busy || !(+amount > 0)} onClick={send} className="btn-primary btn-alive mt-3 w-full">
           {state.busy ? "Confirm in your wallet…" : "Connect wallet & send"}
         </button>
         {state.error && <p className="mt-3 text-sm break-words text-rose">{state.error}</p>}
