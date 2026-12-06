@@ -34,27 +34,40 @@ A key allowed to call `transfer` could therefore pay anyone, up to its cap.
 
 `TendlyAllowance` has no owner and never holds funds.
 
-## Run it
+## On Celo mainnet
+
+Tendly runs on **Celo mainnet** at https://tendly-nine.vercel.app.
+
+| | |
+| --- | --- |
+| Contract `TendlyAllowance` | [`0x1195550a6729d4b769c2a932e29af3ad9f6f0640`](https://celoscan.io/address/0x1195550a6729d4b769c2a932e29af3ad9f6f0640) (verified) |
+| ERC-8004 agent | [#10276](https://8004scan.io/agents/celo/10276), wallet `0x63030539db44D5A057899ce17bC5350dC0Ce1Ecb` |
+| Attribution tag | `celo_ecae7e7d6d24` on every transaction Tendly sends |
+| Tokens | USD₮, USDC and cNGN; network fees in USDC or CELO |
+
+## Run it yourself
 
 Needs Node 24.
 
 ```bash
 npm install
 npm --prefix contracts install
-npm run setup            # creates .env.local with new test keys
+npm run setup            # creates .env.local with new keys
 npm run test:contract    # contract tests on a local chain
-npm run deploy:contract  # needs test CELO in the deployer address it prints
 npm run dev              # http://localhost:3333
 npm run agent            # in a second terminal: the always-on agent
 ```
 
-Set `NEXT_PUBLIC_CELO_CODE` in `.env.local` to the attribution code the hackathon gives you. Every Altana transaction is tagged with it.
+Mainnet settings go in `.env.mainnet` (`NEXT_PUBLIC_NETWORK=mainnet`, the contract address, the agent id and your `NEXT_PUBLIC_CELO_CODE`). To deploy your own copy: `npm run deploy:mainnet`, then `npm run register:mainnet`.
 
-Testnet notes:
+<details>
+<summary>Developing on Celo Sepolia instead</summary>
 
-- Test money: https://faucet.celo.org/celo-sepolia
-- The Self badge on testnet accepts mock passports only: Self app → Settings → Manage ID documents → Generate Mock Document.
-- cNGN has no testnet deployment, so "cNGN" and "naira" mean Mento's NGNm on Celo Sepolia.
+Without `NEXT_PUBLIC_NETWORK=mainnet` the app uses Celo Sepolia, for development only. `npm run deploy:contract` deploys there.
+- Test money comes from https://faucet.celo.org/celo-sepolia.
+- The Self badge accepts mock passports only.
+- cNGN has no Sepolia deployment, so naira means Mento's NGNm.
+</details>
 
 ## Stablecoin corridor: pay in USD₮, the child gets naira (Textile FX)
 
@@ -67,7 +80,7 @@ A parent who holds dollars still pays their child in naira:
 
 ## Agent identity and attribution
 
-- **ERC-8004.** Tendly's agent is registered in the Celo Identity Registry from its own wallet: `npm run register:agent`. Its registration file is served at `/agent.json`. On Celo mainnet it is agent #10276 (https://8004scan.io/agents/celo/10276), from wallet `0x63030539db44D5A057899ce17bC5350dC0Ce1Ecb`; on testnet, #1229.
+- **ERC-8004.** Tendly's agent is registered in the Celo Identity Registry from its own wallet: `npm run register:agent`. Its registration file is served at `/agent.json`. On Celo mainnet it is agent #10276 (https://8004scan.io/agents/celo/10276), from wallet `0x63030539db44D5A057899ce17bC5350dC0Ce1Ecb`.
 - **Mainnet contract.** `TendlyAllowance` at `0x1195550a6729d4b769c2a932e29af3ad9f6f0640` (verified on Celoscan). The live site runs on mainnet.
 - **Attribution tags (ERC-8021).** Every transaction Tendly sends through Altana carries `altana,tendly`, plus the hackathon code from `NEXT_PUBLIC_CELO_CODE`. The ERC-8004 registration is tagged the same way.
 
@@ -79,7 +92,8 @@ A parent who holds dollars still pays their child in naira:
 
 ## Current limits
 
-- On testnet, payments use Mento's NGNm. Textile FX conversion works on mainnet only.
+- Textile FX conversion switches on once a Textile API key is set.
+- Altana charges a one-time $0.50 key registration fee, in CELO, on a new wallet's first transaction.
 - Altana does not tag the transaction that grants the agent's key; the allowance, payment, conversion and stop transactions are tagged.
 - Session keys in the agent's database are encrypted with AES-256-GCM.
 - The contract has not been audited.
