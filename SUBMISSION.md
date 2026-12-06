@@ -56,7 +56,6 @@ The session key may also call Textile's settlement contracts and approve USD₮,
   - Every transaction Tendly sends through Altana carries `altana,tendly,celo_ecae7e7d6d24`: allowance setup, payments, conversions and stop.
   - Registration tx: [0xe8637b1e…2f01](https://celoscan.io/tx/0xe8637b1e3f0d1517a0d195fa6059a7db146d0881778e51766f7a8957201f2e01)
 
-- **First mainnet allowance:** 0.5 USD₮ a day, set up from a new passkey wallet. [Rule creation tx](https://celoscan.io/tx/0x5609c6371dd0140d1e062a76a673b68b5c9b70a0808447204213a4135079dbdc). Receipt: `docs/receipt-mainnet.png`.
 - **Setup cost on mainnet:** Altana charges a one-time $0.50 key registration fee, in CELO, on a wallet's first transaction. Granting the agent's key skips the registry entry (`register: false`), so it costs gas only.
 
 ## Architecture
@@ -74,11 +73,13 @@ The session key may also call Textile's settlement contracts and approve USD₮,
 
 ## Real user
 
-<!-- Fill in after the live run -->
-- **Who:** ______ (a parent in ______), paying ______ (their child / younger sibling / dependant), who is not on the team.
-- **How we reached them:** ______
-- **The job:** "______" (their sentence). The first payment went out on ______: [tx](https://celoscan.io/tx/______)
-- **What they said:** "______"
+- **Who:** Acom Matthew, a friend in Canada, outside the team. He set up his own Celo wallet on his phone (`0x184Fe64d7bfC9b2681f3B4aAC09cbD1dbE1F3491`).
+- **The job:** "Send 0.5 USDT every day to Acom": a daily allowance sent across borders from a Tendly parent wallet, with nobody pressing send.
+  - [Rule creation tx](https://celoscan.io/tx/0x26af3744c8be7c4d1b6f42de1a9bf96755305d26c4e66884d4266153576b26e6). Receipt: `docs/receipt-acom.png`.
+- **First payment:** <!-- fill in after 09:00 --> [tx](https://celoscan.io/tx/______)
+- **What he said:** "______"
+
+Before Acom, we tested the whole flow by paying our own wallet. That rule was stopped onchain ([cancel tx](https://celoscan.io/tx/0xe91b8307e0df6db421e7602d4342b65fe4fb21e6432709453c88bbf4ba6050f3)) so that only real recipients are paid.
 
 ## What's next
 

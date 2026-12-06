@@ -5,9 +5,9 @@ The parent keeps the wallet. The limits live onchain, so the agent can't change 
 
 Live on Celo mainnet: https://tendly-nine.vercel.app
 
-<img src="docs/receipt-mainnet.png" alt="Tendly receipt: 0.5 USDT every day to Tolu, set up on Celo mainnet" width="300" />
+<img src="docs/receipt-acom.png" alt="Tendly receipt: 0.5 USDT every day to Acom, set up on Celo mainnet" width="300" />
 
-*The first allowance set up on Celo mainnet ([rule creation tx](https://celoscan.io/tx/0x5609c6371dd0140d1e062a76a673b68b5c9b70a0808447204213a4135079dbdc)).*
+*A real allowance on Celo mainnet: 0.5 USD₮ a day to Acom, a friend in Canada, paid by the agent from the parent's own wallet ([rule creation tx](https://celoscan.io/tx/0x26af3744c8be7c4d1b6f42de1a9bf96755305d26c4e66884d4266153576b26e6)).*
 
 ## How it works
 
