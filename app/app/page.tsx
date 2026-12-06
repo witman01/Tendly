@@ -463,7 +463,7 @@ export default function AppPage() {
                 </select>
               </div>
             </div>
-            <p className="mt-5 text-sm text-muted">Network fees come from your wallet, in USDC when you have it: at most 1 USDC and 1 CELO a day.</p>
+            <p className="mt-5 text-sm text-muted">Network fees come from your wallet, in USDC when you have it: at most 1 USDC and 1 CELO a day.{IS_MAINNET && " A new wallet's first transaction also pays Altana's one-time $0.50 key registration, in CELO (about 12 CELO with fees)."}</p>
             {short4Rule && <p className="mt-3 text-sm text-rose">Your wallet holds less {parsed.rule.token.symbol} than one payment. Top it up before the first one is due.</p>}
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
               <button disabled={!!busy} onClick={() => setStep("instruct")} className="btn-ghost">Back</button>
