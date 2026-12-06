@@ -29,7 +29,7 @@ type Live = { ruleId: number; label: string; publicKey?: Hex; keyReady: boolean;
 type Saved = { parent?: Parent; agent?: Agent; adult?: boolean; verified?: boolean; live?: Live; lives?: Live[] };
 type Scan = { scanUrl: string; deepLink: string };
 
-const STORE = "tendly-v2";
+const STORE = IS_MAINNET ? "tendly-mainnet" : "tendly-v2"; // testnet and mainnet wallets never mix
 const FAUCET = "https://faucet.celo.org/celo-sepolia";
 const EXAMPLES = IS_MAINNET
   ? ["Send 15,000 cNGN every Friday to Ada", "Send 10 USDC monthly on the 1st to my daughter"]

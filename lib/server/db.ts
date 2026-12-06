@@ -27,6 +27,25 @@ function db() {
     if (url && !isUrl(url)) throw new Error("TURSO_DATABASE_URL must start with libsql:// (is the token in the URL field?)");
     if (!url) mkdirSync("data", { recursive: true });
     const c = createClient(url ? { url, authToken } : { url: "file:data/tendly.db" });
+    // Rule ids restart at 1 on each network's contract, so rows from another network are set aside, not mixed in.
+    const network = env.NEXT_PUBLIC_NETWORK === "mainnet" ? "mainnet" : "testnet";
+    await c.execute("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)");
+    const was = (await c.execute("SELECT v FROM meta WHERE k = 'network'")).rows[0]?.[0] as string | undefined;
+    const old = was ?? "testnet"; // a database from before this check was only ever used on testnet
+    if (old !== network) {
+      const tables = (await c.execute("SELECT name FROM sqlite_master WHERE type = 'table'")).rows.map((r) => String(r[0]));
+      const names = ["agents", "passkeys", "session_keys", "allowances", "events"];
+      const moves = names
+        .filter((t) => tables.includes(t) && !tables.includes(`${t}_${old}`))
+        .map((t) => `ALTER TABLE ${t} RENAME TO ${t}_${old}`);
+      // Coming back to a network restores its rows.
+      const back = names
+        .filter((t) => tables.includes(`${t}_${network}`) && (!tables.includes(t) || moves.includes(`ALTER TABLE ${t} RENAME TO ${t}_${old}`)))
+        .map((t) => `ALTER TABLE ${t}_${network} RENAME TO ${t}`);
+      await c.batch([...moves, ...back, { sql: "INSERT OR REPLACE INTO meta (k, v) VALUES ('network', ?)", args: [network] }], "write");
+    } else if (!was) {
+      await c.execute({ sql: "INSERT OR REPLACE INTO meta (k, v) VALUES ('network', ?)", args: [network] });
+    }
     await c.batch([
       "CREATE TABLE IF NOT EXISTS agents (id TEXT PRIMARY KEY, parent TEXT, address TEXT)",
       "CREATE TABLE IF NOT EXISTS passkeys (id TEXT PRIMARY KEY, public_key TEXT)",
