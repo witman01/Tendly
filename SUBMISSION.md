@@ -1,6 +1,6 @@
 # Tendly: submission
 
-**Live:** https://tendly-nine.vercel.app · **Repo:** https://github.com/witman01/Tenderly
+**Live:** https://tendly-nine.vercel.app · **Repo:** https://github.com/witman01/Tendly
 **Tracks:** Altana Smart Agentic Wallets (main) · Stablecoin Corridors (Textile FX, USD₮ → cNGN)
 
 ## One line
